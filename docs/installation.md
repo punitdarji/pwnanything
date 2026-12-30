@@ -7,7 +7,7 @@ git clone https://github.com/punitdarji/pwnanything.git
 cd pwnanything
 ```
 
-Run the command for your platform from the checkout. The installer manages a copy under `~/.pwnanything/repo` and links the skills into your coding assistant. Restart the assistant to reload its skills.
+Run the command for your platform from the checkout. The commands below manage a separate copy under `~/.pwnanything/repo` and link its skills into your coding assistant. To use your current checkout instead, follow the [local installation instructions](../README.md#install).
 
 ## Platform commands
 
@@ -28,6 +28,19 @@ Run the command for your platform from the checkout. The installer manages a cop
 | Nanobot | `bash install.sh nanobot` | `./install.ps1 nanobot` |
 | Kiro | `bash install.sh kiro` | `./install.ps1 kiro` |
 | Devin | `bash install.sh devin` | `./install.ps1 devin` |
+
+## Build the managed copy
+
+After using the table above, install the dependencies and build in the managed checkout. See the [prerequisites](../README.md#install) before starting.
+
+```sh
+cd ~/.pwnanything/repo
+corepack pnpm install --frozen-lockfile
+corepack pnpm build
+node pwnanything-plugin/scripts/check-core-build.mjs
+```
+
+If you installed pnpm directly, use `pnpm` in place of `corepack pnpm`. Restart your assistant after the build.
 
 ## Analyze a project
 
