@@ -1,0 +1,14 @@
+{
+  "name": "pwnanything",
+  "description": "AI-powered codebase understanding — analyze, visualize, and explain any project",
+  "version": "1.0.0",
+  "author": {
+    "name": "punitdarji"
+  },
+  "homepage": "https://github.com/punitdarji/pwnanything",
+  "repository": "https://github.com/punitdarji/pwnanything",
+  "license": "MIT",
+  "keywords": ["codebase-analysis", "knowledge-graph", "architecture", "onboarding", "dashboard"],
+  "skills": "./pwnanything-plugin/skills/",
+  "agents": "./pwnanything-plugin/agents/"
+}

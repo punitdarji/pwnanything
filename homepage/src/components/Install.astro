@@ -1,0 +1,43 @@
+---
+const options = [
+  ['Local demo', 'From the repository root, use Node.js 22.12+ and Corepack. Open the local URL printed by the preview server.', 'corepack pnpm install --frozen-lockfile\ncorepack pnpm start'],
+  ['Claude Code', 'Open Claude Code in this checkout to add the local marketplace. Then run /pwnanything:pwn in the project you want to map.', '/plugin marketplace add .\n/plugin install pwnanything@pwnanything'],
+  ['Existing graph', 'Open the explorer and choose Open graph to load a knowledge-graph.json file directly in your browser.', '.ua/knowledge-graph.json'],
+];
+---
+<section id="install" class="wrap section">
+  <div class="eyebrow">02 / Installation</div>
+  <h2>Run it locally.</h2>
+  <div class="setup">
+    <div>
+      <div class="options">{options.map(([name], i) => <button aria-pressed={i === 0 ? 'true' : 'false'}>{name}</button>)}</div>
+      <p id="instructions">{options[0][1]}</p>
+    </div>
+    <div class="shell">
+      <div class="bar mono"><span id="shell-name">{options[0][0]}</span><button id="copy" aria-live="polite">Copy</button></div>
+      <pre><code>{options[0][2]}</code></pre>
+    </div>
+  </div>
+</section>
+<script define:vars={{ options }}>
+  const buttons = document.querySelectorAll('.options button');
+  const code = document.querySelector('.shell code');
+  const copy = document.querySelector('#copy');
+  buttons.forEach((button, i) => button.addEventListener('click', () => {
+    buttons.forEach(b => b.setAttribute('aria-pressed', String(b === button)));
+    document.querySelector('#shell-name').textContent = options[i][0];
+    document.querySelector('#instructions').textContent = options[i][1];
+    code.textContent = options[i][2];
+    copy.textContent = 'Copy';
+  }));
+  copy.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(code.textContent);
+      copy.textContent = 'Copied';
+    } catch {
+      window.getSelection()?.selectAllChildren(code);
+      copy.textContent = 'Select and copy';
+    }
+    setTimeout(() => copy.textContent = 'Copy', 2000);
+  });
+</script>

@@ -1,0 +1,29 @@
+{
+  "name": "@pwnanything/mcp",
+  "version": "1.0.0",
+  "description": "MCP server exposing pwnanything knowledge graphs (status, search, explain, diff, onboard, dashboard) to any MCP-capable agent.",
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/punitdarji/pwnanything.git",
+    "directory": "pwnanything-plugin/packages/mcp"
+  },
+  "bin": {
+    "pwnanything-mcp": "bin/pwnanything-mcp.mjs"
+  },
+  "files": [
+    "bin",
+    "lib",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.29.0",
+    "@pwnanything/core": "workspace:*",
+    "@pwnanything/skill": "workspace:*",
+    "zod": "^4.3.6"
+  }
+}

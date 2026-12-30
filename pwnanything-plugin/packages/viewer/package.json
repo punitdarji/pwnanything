@@ -1,0 +1,27 @@
+{
+  "name": "pwnanything-viewer",
+  "version": "1.0.0",
+  "description": "Standalone read-only viewer for pwnanything knowledge graphs — no Claude Code or LLM required.",
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/punitdarji/pwnanything.git",
+    "directory": "pwnanything-plugin/packages/viewer"
+  },
+  "bin": {
+    "pwnanything-viewer": "bin/viewer.mjs"
+  },
+  "files": [
+    "bin",
+    "dist",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "node build.mjs",
+    "pack:release": "node build.mjs && npm pack"
+  }
+}

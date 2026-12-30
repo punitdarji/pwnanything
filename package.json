@@ -1,0 +1,68 @@
+{
+  "name": "pwnanything",
+  "private": true,
+  "type": "module",
+  "description": "An open-source tool combining LLM intelligence + static analysis to produce interactive dashboards for understanding codebases.",
+  "license": "MIT",
+  "homepage": "https://github.com/punitdarji/pwnanything#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/punitdarji/pwnanything.git"
+  },
+  "bugs": {
+    "url": "https://github.com/punitdarji/pwnanything/issues"
+  },
+  "keywords": [
+    "claude-code",
+    "codebase-analysis",
+    "knowledge-graph",
+    "tree-sitter",
+    "llm",
+    "static-analysis",
+    "developer-tools",
+    "code-understanding",
+    "code-onboarding",
+    "claude-plugin"
+  ],
+  "packageManager": "pnpm@10.6.2+sha512.47870716bea1572b53df34ad8647b42962bc790ce2bf4562ba0f643237d7302a3d6a8ecef9e4bdfc01d23af1969aa90485d4cebb0b9638fa5ef1daef656f6c1b",
+  "scripts": {
+    "prepare": "node pwnanything-plugin/packages/core/scripts/build.mjs",
+    "build": "pnpm --filter pwnanything-viewer build && pnpm --filter @pwnanything/skill build && pnpm --filter @pwnanything/dashboard build:demo && pnpm --filter homepage build",
+    "test": "vitest run",
+    "benchmark:large-repo": "node scripts/benchmark-large-repo.mjs",
+    "dev:dashboard": "pnpm --filter @pwnanything/dashboard dev",
+    "lint": "eslint .",
+    "build:site": "pnpm --filter @pwnanything/core build && pnpm --filter @pwnanything/dashboard build:demo && pnpm --filter homepage build",
+    "start": "pnpm build:site && pnpm preview",
+    "preview": "pnpm --filter homepage preview --host 127.0.0.1",
+    "dev": "pnpm --filter @pwnanything/dashboard build:demo && pnpm --filter homepage dev"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.0.0",
+    "ajv": "8.17.1",
+    "eslint": "^9.0.0",
+    "globals": "^17.6.0",
+    "pnpm": "10.6.2",
+    "typescript": "^5.7.0",
+    "typescript-eslint": "^8.0.0",
+    "vitest": "4.1.12"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "esbuild",
+      "sharp",
+      "tree-sitter-c",
+      "tree-sitter-c-sharp",
+      "tree-sitter-cpp",
+      "tree-sitter-go",
+      "tree-sitter-java",
+      "tree-sitter-javascript",
+      "tree-sitter-php",
+      "tree-sitter-python",
+      "tree-sitter-ruby",
+      "tree-sitter-rust",
+      "tree-sitter-scala",
+      "tree-sitter-typescript"
+    ]
+  }
+}

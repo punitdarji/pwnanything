@@ -1,0 +1,63 @@
+---
+import graph from '../../../pwnanything-plugin/packages/dashboard/public/knowledge-graph.json';
+const modules = [
+  ['main.tsx', 'Entry point', 'Mounts the React app in the browser.', 17, 24],
+  ['App.tsx', 'Application', 'Loads the graph and connects the dashboard panels.', 50, 45],
+  ['GraphView.tsx', 'Canvas', 'Draws nodes and edges and handles navigation.', 82, 20],
+  ['layout.ts', 'Layout', 'Calculates positions for the nodes on the canvas.', 84, 68],
+  ['store.ts', 'State', 'Keeps the selected node, search results and view in sync.', 49, 85],
+  ['SearchBar.tsx', 'Search', 'Finds matching files and navigates to a result.', 16, 64],
+] as const;
+const links = [
+  'M102 86 V145 Q102 162 119 162 H300',
+  'M300 162 V90 Q300 72 318 72 H492',
+  'M492 72 H504 V245',
+  'M492 72 V175 Q492 190 477 190 H425 Q410 190 410 205 V291 Q410 306 395 306 H294',
+  'M300 162 V306',
+  'M96 230 V291 Q96 306 111 306 H294',
+];
+---
+<section class="hero wrap">
+  <div class="intro">
+    <div class="eyebrow"><i></i> Open source · MIT</div>
+    <h1>See how your<br/><em>code connects.</em></h1>
+    <p>Turn a repository into an interactive map. Trace dependencies, find the files that matter and follow a guided tour of the architecture.</p>
+    <div class="actions">
+      <a class="btn primary" href={import.meta.env.BASE_URL+'demo/'}>Explore demo <span aria-hidden="true">→</span></a>
+      <a class="btn" href="#install"><span class="mono" aria-hidden="true">&gt;_</span> Get started</a>
+    </div>
+  </div>
+  <div class="preview" aria-label="Interactive dashboard file map">
+    <div class="bar mono"><span><i></i> dashboard / src</span><span>6 files</span></div>
+    <div class="map">
+      <svg viewBox="0 0 600 360" aria-hidden="true">
+        {links.map(d => <path d={d}/>)}
+      </svg>
+      {modules.map(([file, role, detail, x, y], index) => (
+        <button style={`left:${x}%;top:${y}%`} aria-pressed={index === 1 ? 'true' : 'false'} data-detail={detail} data-role={role}>
+          <span class="file-icon">{file.endsWith('.tsx') ? '‹›' : 'TS'}</span>{file}
+        </button>
+      ))}
+    </div>
+    <div class="caption" aria-live="polite"><b>{modules[1][1]}</b><span>{modules[1][2]}</span></div>
+  </div>
+</section>
+<div class="strip"><div class="wrap metrics">
+  <span class="mono">Demo graph</span>
+  {[[graph.nodes.length,'nodes'],[graph.edges.length,'connections'],[graph.layers.length,'layers'],[graph.tour.length,'tour stops']].map(([count,label]) => <div><b>{count}</b> {label}</div>)}
+</div></div>
+<script>
+  const edges = [[0,1], [1,2], [2,3], [2,4], [1,4], [5,4]];
+  const paths = document.querySelectorAll('.map path');
+  const nodes = document.querySelectorAll<HTMLButtonElement>('.map button');
+  const role = document.querySelector('.caption b')!;
+  const detail = document.querySelector('.caption span')!;
+  nodes.forEach((node, index) => node.addEventListener('click', () => {
+    nodes.forEach(item => item.setAttribute('aria-pressed', String(item === node)));
+    paths.forEach((path, i) => {
+      path.setAttribute('style', edges[i].includes(index) ? 'stroke:var(--lime)' : 'stroke:#75ab93');
+    });
+    role.textContent = node.dataset.role!;
+    detail.textContent = node.dataset.detail!;
+  }));
+</script>

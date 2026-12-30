@@ -1,0 +1,17 @@
+{
+  "name": "pwnanything",
+  "displayName": "pwnanything",
+  "version": "1.0.0",
+  "description": "AI-powered codebase understanding — analyze, visualize, and explain any project",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Analyze this codebase with /pwn and build its knowledge graph",
+    "Explain how this project is structured using /pwn-chat",
+    "Open the interactive knowledge graph with /pwn-dashboard"
+  ],
+  "author": {
+    "name": "punitdarji"
+  },
+  "homepage": "https://github.com/punitdarji/pwnanything",
+  "repository": "https://github.com/punitdarji/pwnanything"
+}
